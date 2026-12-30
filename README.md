@@ -6,6 +6,13 @@ Die Seite besteht aus einfachen HTML-Dateien und läuft über GitHub Pages. Es m
 
 ## Neues Wochenblatt einstellen
 
+**Am einfachsten über die Website:** `https://metzgerei-konrad-gue.de/wochenblatt-hochladen.html` öffnen, PDF auswählen,
+Angaben prüfen, veröffentlichen. Nötig sind der Name des Repositorys und ein Zugangsschlüssel von GitHub (Fine-grained token,
+nur dieses Repository, Berechtigung „Contents: Read and write“). Die Anleitung steht auf der Seite. Der Schlüssel darf nie im
+Repository gespeichert werden. Die Seite ist nicht verlinkt und für Suchmaschinen gesperrt.
+
+**Oder von Hand auf GitHub:**
+
 1. Die ausfüllbare PDF des letzten Blattes öffnen, Zeiträume, Angebote und Preise eintragen und **speichern**. Nicht über „Drucken“ als neue PDF sichern, dabei gehen die Felder verloren. Der Dateiname ist egal.
 2. Auf GitHub den Ordner [`assets/wochenblatt`](assets/wochenblatt) öffnen.
 3. **Add file > Upload files** wählen, **eine** PDF hineinziehen und auf **Commit changes** klicken.
@@ -74,6 +81,8 @@ Bayerische Feiertage sind berücksichtigt. An Heiligabend und Silvester bittet d
 | `assets/js/einstellungen.js` | Öffnungszeiten und Urlaub |
 | `assets/js/seite.js` | Menü, Öffnungsstatus, Preistabellen, Rundgang |
 | `assets/js/wochenblatt.js` | Angebote, automatisch erzeugt |
+| `wochenblatt-hochladen.html`, `assets/js/hochladen.js` | interne Seite zum Hochladen |
+| `assets/js/pdf-lib.min.js` | liest die PDF vor dem Hochladen im Browser (MIT-Lizenz, Text daneben) |
 | `assets/wochenblatt/` | Ablage für die PDF |
 | `assets/images/`, `assets/fonts/` | Bilder und Schriften |
 | `.github/workflows/wochenblatt.yml` | liest die PDF nach dem Hochladen aus und erzeugt Bild und Liste |

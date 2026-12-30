@@ -1,0 +1,50 @@
+# Läuft, sobald im Hauptordner eine PDF hochgeladen wird (Name egal):
+# erzeugt daraus das Bild und den Text für Startseite und Angebote.
+name: Wochenblatt übernehmen
+
+on:
+  push:
+    paths: ["*.pdf", "*.PDF"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: wochenblatt
+  cancel-in-progress: true
+
+jobs:
+  wochenblatt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: PDF-Werkzeuge installieren
+        run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-deu python3-pil
+
+      - name: PDF einheitlich benennen
+        run: |
+          shopt -s nullglob
+          for f in *.pdf *.PDF; do
+            if [ "$f" != "wochenblatt.pdf" ]; then mv -f -- "$f" wochenblatt.pdf; fi
+          done
+
+      - name: Bild und Text erzeugen
+        run: /usr/bin/python3 wochenblatt.py
+
+      - name: Speichern und Website neu veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Keine Änderung"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Wochenblatt aus PDF übernommen"
+          git pull --rebase
+          git push
+          # Automatische Commits lösen keine Veröffentlichung aus, daher hier anstoßen
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

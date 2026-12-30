@@ -261,3 +261,12 @@ a[href^="tel:"]{white-space:nowrap}
 .formular .zeiten-uhr input{width:8.5rem;margin:.6rem 0;padding:.55rem .7rem}
 .zeiten-zu{color:var(--leise)}
 @media (max-width:34rem){.zeiten-reihe{grid-template-columns:minmax(0,1fr);padding-block:.7rem}.zeiten-uhr,.zeiten-zu{padding-left:2.2rem}.formular .zeiten-uhr input{width:100%;min-width:0;padding-inline:.5rem;margin:.4rem 0}.zeiten-uhr{gap:.4rem}}
+
+/* Highlights auf der Startseite: großes Bild so hoch wie die rechte Spalte */
+.highlights{margin-top:1.8rem}
+.highlights h3{font-size:1.5rem}
+.highlights .neben article+article{border-top:0;padding-top:0}
+@media (min-width:52.01rem){
+  .highlights .haupt{display:flex;flex-direction:column}
+  .highlights .haupt img{flex:1 1 0;min-height:0;aspect-ratio:auto}
+}

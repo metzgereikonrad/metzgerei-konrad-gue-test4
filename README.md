@@ -54,17 +54,23 @@ Programmen die vier Daten eintippen, zum Beispiel `12.01.2027`.
 ## Gelben Hinweis und Betriebsurlaub ändern
 
 Auf `wochenblatt-hochladen.html` im Abschnitt „Gelber Hinweis“: Haken setzen oder entfernen, Text eingeben, speichern.
-Mit dem ersten und letzten geschlossenen Tag meldet die Website in dieser Zeit „Gerade geschlossen“, und der Hinweis
-verschwindet danach von selbst. Gespeichert wird in `assets/js/hinweis.js`.
+Nach dem letzten geschlossenen Tag verschwindet er von selbst. Solange er angezeigt wird, ist der Balken mit dem
+Öffnungsstatus ausgeblendet. Gespeichert wird in `assets/js/hinweis.js`.
 
 ## Öffnungszeiten ändern
 
 Sie stehen in [`assets/js/einstellungen.js`](assets/js/einstellungen.js).
 
-Zusätzlich die Tabellen in `index.html` und `kontakt.html` und die kurze Zeile mit den Zeiten oben
-in `index.html` anpassen. Diese Angaben sehen Besucher ohne JavaScript.
+Zusätzlich die Tabellen in `index.html` und `kontakt.html`
+anpassen. Diese Angaben sehen Besucher ohne JavaScript.
 
 Bayerische Feiertage sind berücksichtigt. An Heiligabend und Silvester bittet die Seite um einen kurzen Anruf, wenn der Tag sonst geöffnet wäre.
+
+Der Balken unter dem Menü zeigt danach automatisch an: grüner Punkt für geöffnet, gelber Punkt ab einer Stunde vor
+Ladenschluss, roter Punkt für geschlossen.
+
+Nach Änderungen an `stil.css`, `seite.js` oder `hochladen.js` die Nummer hinter `?v=` in den HTML-Dateien erhöhen, dann
+laden alle Besucher sofort die neue Fassung.
 
 ## Aufbau
 

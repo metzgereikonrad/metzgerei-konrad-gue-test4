@@ -11,11 +11,11 @@
   <meta name="description" content="Metzgerei Konrad in Güntersleben: Fleisch- und Wurstspezialitäten aus eigener Herstellung, Wochenangebote, Partyservice und Catering.">
   <link rel="canonical" href="https://metzgerei-konrad-gue.de/">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
-  <link rel="stylesheet" href="assets/css/stil.css">
+  <link rel="stylesheet" href="assets/css/stil.css?v=13">
   <script src="assets/js/einstellungen.js"></script>
   <script src="assets/js/hinweis.js"></script>
   <script src="assets/js/wochenblatt.js"></script>
-  <script src="assets/js/seite.js"></script>
+  <script src="assets/js/seite.js?v=13"></script>
 </head>
 <body class="start">
   <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
@@ -42,13 +42,13 @@
   </header>
 
   <aside class="urlaub" data-urlaub hidden aria-label="Hinweis"><div class="innen"><p></p></div></aside>
+  <aside class="zustand" data-status hidden aria-label="Öffnungsstatus"><div class="innen"><p></p></div></aside>
 
   <main id="inhalt">
 <section class="buehne">
       <div class="schuerze">
         <h1><span>Frische.</span> <span>Qualität.</span> <span>Handwerk.</span></h1>
         <p>Tradition seit 1987. Fleisch und Wurst aus eigener Herstellung.</p>
-        <p class="status" data-status>Di bis Do 8–17 Uhr, Fr 8–18 Uhr, Sa 7–12:30 Uhr</p>
         <div class="knoepfe">
           <a class="knopf" href="sonderangebote.html">Wochenangebote ansehen</a>
           <a class="knopf zweit" href="tel:+4993652069251">09365 / 2069251</a>
@@ -108,7 +108,6 @@
       <div class="innen zwei">
         <div>
           <h2>Öffnungszeiten</h2>
-          <p class="status-zeile" data-status></p>
           <!-- Zeiten ändern: assets/js/einstellungen.js. Die Werte hier gelten nur, wenn JavaScript aus ist. -->
           <table class="zeiten">
             <tr data-tag="montag"><th scope="row">Montag</th><td>Ruhetag</td></tr>

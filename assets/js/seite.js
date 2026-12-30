@@ -5,7 +5,9 @@
   "use strict";
   document.documentElement.classList.add("js");
 
-  var D = window.METZGEREI || {};
+  var D = window.METZGEREI || {}, B = window.HINWEIS || {};
+  /* Geschlossene Tage gelten nur, solange der Hinweis aktiv ist */
+  D.urlaub = B.aktiv && B.von && B.bis ? { von: B.von, bis: B.bis } : null;
   var TAGE = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"];
   var MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
@@ -107,16 +109,11 @@
       });
     }
 
-    /* Urlaub */
-    var u = D.urlaub, t = iso(jetzt().tag);
-    if (u && t >= u.anzeigenAb && t <= u.bis) {
-      var w = naechste(tag(u.bis));
-      alle("[data-urlaub]").forEach(function (el) {
-        el.querySelector("p").textContent = "Betriebsurlaub vom " + datum(tag(u.von)) + " bis " + datum(tag(u.bis)) + "." +
-          (w ? " Ab " + name(w.tag) + ", " + datum(w.tag) + ", sind wir wieder für Sie da." : "");
-        el.hidden = false;
-      });
-    }
+    /* Gelber Hinweisbalken, verschwindet nach dem letzten geschlossenen Tag */
+    if (B.aktiv && B.text && (!B.bis || iso(jetzt().tag) <= B.bis)) alle("[data-urlaub]").forEach(function (el) {
+      el.querySelector("p").textContent = B.text;
+      el.hidden = false;
+    });
 
     /* Wochenblatt: zeigt nur Wochen, die noch gelten. Ohne passende Daten
        bleibt der neutrale Satz aus dem HTML stehen. */

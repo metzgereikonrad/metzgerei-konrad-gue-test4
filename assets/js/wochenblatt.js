@@ -2,8 +2,8 @@
 window.WOCHENBLATT = {
   "wochen": [
     {
-      "von": "2026-12-08",
-      "bis": "2026-12-12",
+      "von": "2027-01-05",
+      "bis": "2027-01-09",
       "angebote": [
         {
           "name": "Herbstgulasch vom Rind",
@@ -54,60 +54,6 @@ window.WOCHENBLATT = {
           "zusatz": "Ab Donnerstag"
         }
       ]
-    },
-    {
-      "von": "2026-12-15",
-      "bis": "2026-12-19",
-      "angebote": [
-        {
-          "name": "Schweinefleischpfanne Kräuterfee",
-          "menge": "100 g",
-          "preis": "1,29 €",
-          "zusatz": ""
-        },
-        {
-          "name": "Hausmacher Bratwurst",
-          "menge": "100 g",
-          "preis": "1,29 €",
-          "zusatz": ""
-        },
-        {
-          "name": "gekochte Zwiebelmettwurst",
-          "menge": "100 g",
-          "preis": "1,19 €",
-          "zusatz": ""
-        },
-        {
-          "name": "Debreziner",
-          "menge": "100 g",
-          "preis": "1,39 €",
-          "zusatz": ""
-        },
-        {
-          "name": "Gekochter Hinterschinken",
-          "menge": "100 g",
-          "preis": "1,99 €",
-          "zusatz": ""
-        },
-        {
-          "name": "Aufschnitt reichhaltig sortiert",
-          "menge": "100 g",
-          "preis": "1,69 €",
-          "zusatz": ""
-        },
-        {
-          "name": "Dt. Gouda 45% F. i. tr.",
-          "menge": "100 g",
-          "preis": "1,49 €",
-          "zusatz": "Aus der Feinkosttheke"
-        },
-        {
-          "name": "Griechischer Rahmbraten vom Schwein",
-          "menge": "100 g",
-          "preis": "1,29 €",
-          "zusatz": "Ab Donnerstag"
-        }
-      ]
     }
   ],
   "immer": [
@@ -127,7 +73,5 @@ window.WOCHENBLATT = {
       "vorbestellen": true
     }
   ],
-  "hinweis": [
-    "Bitte denken Sie an Ihre Weihnachtsbestellung! Annahmeschluss 19.12.2026"
-  ]
+  "hinweis": []
 };

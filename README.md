@@ -76,8 +76,7 @@ Bayerische Feiertage sind berücksichtigt. An Heiligabend und Silvester bittet d
 | `assets/js/wochenblatt.js` | Angebote, automatisch erzeugt |
 | `assets/wochenblatt/` | Ablage für die PDF |
 | `assets/images/`, `assets/fonts/` | Bilder und Schriften |
-| `wochenblatt.py` | liest die Felder der PDF aus |
-| `.github/workflows/wochenblatt.yml` | startet das Auslesen nach dem Hochladen |
+| `.github/workflows/wochenblatt.yml` | liest die PDF nach dem Hochladen aus und erzeugt Bild und Liste |
 | `CNAME` | Adresse der Website, nicht löschen |
 
 Der Ordner `.github` ist auf dem Mac ausgeblendet. Im Finder blendet ihn Cmd + Shift + Punkt ein.

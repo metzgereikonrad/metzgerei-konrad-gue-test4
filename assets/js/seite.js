@@ -124,9 +124,11 @@
       leiste.setAttribute("aria-label", "Öffnungsstatus");
       leiste.hidden = true;
       leiste.appendChild(neu("div", "", "innen")).appendChild(neu("p"));
-      kopf.parentNode.insertBefore(leiste, kopf.nextSibling);
+      kopf.appendChild(leiste);
     }
     alle("[data-status]").forEach(function (el) { if (el !== leiste) el.hidden = true; });
+    /* Beide Balken in die feste Kopfzeile setzen, damit sie beim Scrollen stehen bleiben */
+    if (kopf) alle("body > [data-urlaub], body > .zustand").forEach(function (el) { kopf.appendChild(el); });
     function balken() {
       var hinweis = !!(B.aktiv && B.text && (!B.bis || iso(jetzt().tag) <= B.bis));
       var st = !hinweis && D.oeffnungszeiten ? status() : null;
@@ -147,8 +149,14 @@
       }
       leiste.hidden = !st;
     }
+    /* Sprungziele nicht hinter der Kopfzeile verstecken */
+    function abstand() {
+      if (kopf && !(menue && menue.classList.contains("offen"))) document.documentElement.style.scrollPaddingTop = kopf.offsetHeight + 16 + "px";
+    }
     balken();
-    setInterval(balken, 30000);
+    abstand();
+    window.addEventListener("resize", abstand);
+    setInterval(function () { balken(); abstand(); }, 30000);
 
     /* Wochenblatt: zeigt nur Wochen, die noch gelten. Ohne passende Daten
        bleibt der neutrale Satz aus dem HTML stehen. */

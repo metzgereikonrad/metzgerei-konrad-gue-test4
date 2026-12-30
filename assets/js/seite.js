@@ -79,6 +79,23 @@
       });
     }
 
+    /* Pfeil nach oben, erscheint nach etwas Scrollen */
+    var pfeil = document.createElement("button");
+    pfeil.type = "button";
+    pfeil.className = "nach-oben";
+    pfeil.setAttribute("aria-label", "Nach oben");
+    pfeil.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(pfeil);
+    pfeil.addEventListener("click", function () {
+      var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: ruhig ? "auto" : "smooth" });
+      var marke = document.querySelector(".marke");
+      if (marke) marke.focus({ preventScroll: true });
+    });
+    function pfeilZeigen() { pfeil.classList.toggle("sichtbar", window.scrollY > 400); }
+    window.addEventListener("scroll", pfeilZeigen, { passive: true });
+    pfeilZeigen();
+
     /* Öffnungszeiten */
     if (D.oeffnungszeiten) {
       var heute = TAGE[jetzt().tag.getUTCDay()];

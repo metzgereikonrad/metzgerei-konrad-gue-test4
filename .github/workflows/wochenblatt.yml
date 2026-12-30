@@ -50,10 +50,11 @@ jobs:
           import subprocess
 
           from pypdf import PdfReader, PdfWriter
-          from pypdf.generic import ArrayObject, NameObject
+          from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, FloatObject, NameObject
 
           PDF = "wochenblatt.pdf"
           OHNE_MARKIERUNG = "/tmp/wochenblatt-bild.pdf"
+          GRUNDLINIE = {"BB": 0.9}      # Feinabgleich der Zeilenhöhe in Punkt
           BILD = "assets/images/wochenblatt"          # pdftoppm ergänzt .jpg
           DATEN = "assets/js/wochenblatt.js"
 
@@ -80,13 +81,73 @@ jobs:
               return f"{m.group(1)},{m.group(2)} €" if m else None
 
 
+          def feld_setzen(feld, schriften):
+              """Zeichnet den Text eines Feldes wie in der Druckansicht: gleiche Zeilenhöhe wie der feste Text daneben."""
+              m = re.search(r"/(\S+)\s+([\d.]+)\s+Tf(.*)", str(feld.get("/DA") or ""))
+              if not m or "/" + m.group(1) not in schriften:
+                  return
+              kuerzel, groesse, farbe = m.group(1), float(m.group(2)), m.group(3).strip()
+              schrift = schriften["/" + kuerzel].get_object()
+              erstes, breiten = int(schrift["/FirstChar"]), [float(b) for b in schrift["/Widths"]]
+              text = str(feld.get("/V") or "")
+              try:
+                  text.encode("cp1252")
+              except UnicodeEncodeError:
+                  return                                  # Sonderzeichen: Darstellung aus der PDF behalten
+              x0, y0, x1, y1 = [float(z) for z in feld["/Rect"]]
+              b, h = x1 - x0, y1 - y0
+
+              def laenge(t):
+                  return sum(breiten[c - erstes] for c in t.encode("cp1252") if 0 <= c - erstes < len(breiten)) * groesse / 1000
+
+              zeilen = [" ".join(text.split())]
+              if int(feld.get("/Ff") or 0) & 4096:         # mehrzeilig
+                  zeilen = []
+                  for absatz in re.split(r"[\r\n]+", text):
+                      zeile = ""
+                      for wort in absatz.split():
+                          if zeile and laenge(zeile + " " + wort) > b - 4:
+                              zeilen.append(zeile)
+                              zeile = wort
+                          else:
+                              zeile = (zeile + " " + wort).strip()
+                      zeilen.append(zeile)
+                  y = h - groesse * 1.18
+              else:
+                  if laenge(zeilen[0]) > b - 4:
+                      groesse *= (b - 4) / laenge(zeilen[0])
+                  y = (h - groesse * 0.66) / 2 + GRUNDLINIE.get(kuerzel, 0)
+              teile = [f"q BT /{kuerzel} {groesse:.2f} Tf {farbe}".encode()]
+              for i, zeile in enumerate(zeilen):
+                  x = {1: (b - laenge(zeile)) / 2, 2: b - 2 - laenge(zeile)}.get(int(feld.get("/Q") or 0), 2)
+                  roh = zeile.encode("cp1252")
+                  for z in (b"\\", b"(", b")"):
+                      roh = roh.replace(z, b"\\" + z)
+                  teile.append(f"1 0 0 1 {x:.2f} {y - i * groesse * 1.2:.2f} Tm (".encode() + roh + b") Tj")
+              form = DecodedStreamObject()
+              form.set_data(b"\n".join(teile) + b"\nET Q")
+              form.update({
+                  NameObject("/Type"): NameObject("/XObject"), NameObject("/Subtype"): NameObject("/Form"),
+                  NameObject("/BBox"): ArrayObject([FloatObject(0), FloatObject(0), FloatObject(b), FloatObject(h)]),
+                  NameObject("/Resources"): DictionaryObject({NameObject("/Font"): schriften})})
+              return form
+
+
           def bild():
-              """Bild der ersten Seite, nur mit den Feldern, ohne deren blaue Markierung."""
+              """Bild der ersten Seite wie im Druck, ohne die blaue Markierung der Felder."""
               datei = PdfWriter(clone_from=PDF)
               seite = datei.pages[0]
-              if "/Annots" in seite:
-                  seite[NameObject("/Annots")] = ArrayObject(
-                      a for a in seite["/Annots"] if a.get_object().get("/Subtype") == "/Widget")
+              formular = datei._root_object.get("/AcroForm")
+              if formular and "/Annots" in seite:
+                  formular = formular.get_object()
+                  formular.pop("/NeedAppearances", None)
+                  schriften = formular.get("/DR", DictionaryObject()).get_object().get("/Font", DictionaryObject()).get_object()
+                  felder = ArrayObject(a for a in seite["/Annots"].get_object() if a.get_object().get("/Subtype") == "/Widget")
+                  for a in felder:
+                      form = feld_setzen(a.get_object(), schriften)
+                      if form is not None:
+                          a.get_object()[NameObject("/AP")] = DictionaryObject({NameObject("/N"): datei._add_object(form)})
+                  seite[NameObject("/Annots")] = felder
               datei.write(OHNE_MARKIERUNG)
               subprocess.run(["pdftoppm", "-f", "1", "-singlefile", "-jpeg", "-jpegopt", "quality=82",
                               "-scale-to", "2200", OHNE_MARKIERUNG, BILD], check=True)

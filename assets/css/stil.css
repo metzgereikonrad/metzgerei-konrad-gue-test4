@@ -51,7 +51,8 @@ a:hover{text-decoration-thickness:2px}
 .insta{color:var(--text);display:flex;align-items:center;min-height:2.75rem;margin-left:-.4rem;padding-left:1.5rem;border-left:2px solid var(--schuerze)}
 .insta:hover{color:var(--schuerze)}
 .menue-knopf{display:none}
-.saum{height:14px;background:var(--karo);--k:7px}
+/* Streifen in den Farben des Wochenblatts */
+.saum{height:14px;background:linear-gradient(90deg,rgba(186,150,102,.42) 50%,transparent 50%) 0 0/14px 14px,linear-gradient(rgba(186,150,102,.42) 50%,transparent 50%) 0 0/14px 14px,#fdf9f1}
 
 /* Urlaubshinweis */
 .urlaub{background:var(--senf);color:var(--text);font-weight:650}

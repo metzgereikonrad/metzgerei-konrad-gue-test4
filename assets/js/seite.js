@@ -118,6 +118,15 @@
 
     /* Balken unter dem Menü: der gelbe Hinweis, sonst der Öffnungsstatus.
        Der Hinweis verschwindet nach dem letzten geschlossenen Tag. */
+    var leiste = document.querySelector(".zustand"), kopf = document.querySelector(".kopf");
+    if (!leiste && kopf) {                      // ältere HTML-Dateien ohne eigenen Balken
+      leiste = neu("aside", "", "zustand");
+      leiste.setAttribute("aria-label", "Öffnungsstatus");
+      leiste.hidden = true;
+      leiste.appendChild(neu("div", "", "innen")).appendChild(neu("p"));
+      kopf.parentNode.insertBefore(leiste, kopf.nextSibling);
+    }
+    alle("[data-status]").forEach(function (el) { if (el !== leiste) el.hidden = true; });
     function balken() {
       var hinweis = !!(B.aktiv && B.text && (!B.bis || iso(jetzt().tag) <= B.bis));
       var st = !hinweis && D.oeffnungszeiten ? status() : null;
@@ -125,19 +134,18 @@
         if (hinweis) el.querySelector("p").textContent = B.text;
         el.hidden = !hinweis;
       });
-      alle("[data-status]").forEach(function (el) {
-        if (st) {
-          var p = el.querySelector("p");
-          if (p.dataset.text !== st.text) {
-            p.dataset.text = st.text;
-            p.textContent = "";
-            p.appendChild(neu("span", st.text, "lang"));
-            p.appendChild(neu("span", st.kurz, "kurz"));
-          }
-          el.dataset.status = st.art;
+      if (!leiste) return;
+      if (st) {
+        var p = leiste.querySelector("p");
+        if (p.dataset.text !== st.text) {
+          p.dataset.text = st.text;
+          p.textContent = "";
+          p.appendChild(neu("span", st.text, "lang"));
+          p.appendChild(neu("span", st.kurz, "kurz"));
         }
-        el.hidden = !st;
-      });
+        leiste.dataset.status = st.art;
+      }
+      leiste.hidden = !st;
     }
     balken();
     setInterval(balken, 30000);

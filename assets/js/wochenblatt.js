@@ -128,6 +128,6 @@ window.WOCHENBLATT = {
     }
   ],
   "hinweis": [
-    "Bitte denken Sie an Ihre Weihnachtsbestellung! Annahmeschluss: 19.12.2026"
+    "Wir wünschen ein frohes Neues Jahr!"
   ]
 };

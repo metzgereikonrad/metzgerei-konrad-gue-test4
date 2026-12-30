@@ -51,23 +51,17 @@ Programmen die vier Daten eintippen, zum Beispiel `12.01.2027`.
 
 > Dieses Repository ist öffentlich. Das gilt auch für die PDF samt Dokumenteigenschaften wie dem Verfasser.
 
-## Öffnungszeiten und Betriebsurlaub ändern
+## Gelben Hinweis und Betriebsurlaub ändern
 
-Beides steht in [`assets/js/einstellungen.js`](assets/js/einstellungen.js).
+Auf `wochenblatt-hochladen.html` im Abschnitt „Gelber Hinweis“: Haken setzen oder entfernen, Text eingeben, speichern.
+Mit dem ersten und letzten geschlossenen Tag meldet die Website in dieser Zeit „Gerade geschlossen“, und der Hinweis
+verschwindet danach von selbst. Gespeichert wird in `assets/js/hinweis.js`.
 
-**Betriebsurlaub:** Der gelbe Hinweis erscheint ab `anzeigenAb` und verschwindet nach `bis` von selbst.
+## Öffnungszeiten ändern
 
-```js
-urlaub: {
-  anzeigenAb: "2026-12-28",
-  von: "2027-01-02",
-  bis: "2027-01-06"
-}
-```
+Sie stehen in [`assets/js/einstellungen.js`](assets/js/einstellungen.js).
 
-Ohne Urlaub steht dort `urlaub: null`.
-
-**Öffnungszeiten:** Zusätzlich die Tabellen in `index.html` und `kontakt.html` und die kurze Zeile mit den Zeiten oben
+Zusätzlich die Tabellen in `index.html` und `kontakt.html` und die kurze Zeile mit den Zeiten oben
 in `index.html` anpassen. Diese Angaben sehen Besucher ohne JavaScript.
 
 Bayerische Feiertage sind berücksichtigt. An Heiligabend und Silvester bittet die Seite um einen kurzen Anruf, wenn der Tag sonst geöffnet wäre.
@@ -78,10 +72,11 @@ Bayerische Feiertage sind berücksichtigt. An Heiligabend und Silvester bittet d
 | --- | --- |
 | `*.html` | die einzelnen Seiten |
 | `assets/css/stil.css` | Gestaltung, Farben ganz oben |
-| `assets/js/einstellungen.js` | Öffnungszeiten und Urlaub |
+| `assets/js/einstellungen.js` | Öffnungszeiten |
+| `assets/js/hinweis.js` | gelber Hinweis, über die interne Seite geändert |
 | `assets/js/seite.js` | Menü, Öffnungsstatus, Preistabellen, Rundgang |
 | `assets/js/wochenblatt.js` | Angebote, automatisch erzeugt |
-| `wochenblatt-hochladen.html`, `assets/js/hochladen.js` | interne Seite zum Hochladen |
+| `wochenblatt-hochladen.html`, `assets/js/hochladen.js` | interne Seite für Wochenblatt und gelben Hinweis |
 | `assets/js/pdf-lib.min.js` | liest die PDF vor dem Hochladen im Browser (MIT-Lizenz, Text daneben) |
 | `assets/wochenblatt/` | Ablage für die PDF |
 | `assets/images/`, `assets/fonts/` | Bilder und Schriften |

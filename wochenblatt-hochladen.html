@@ -13,6 +13,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/stil.css">
   <script src="assets/js/einstellungen.js"></script>
+  <script src="assets/js/hinweis.js"></script>
   <script src="assets/js/wochenblatt.js"></script>
   <script src="assets/js/seite.js"></script>
   <script src="assets/js/pdf-lib.min.js" defer></script>
@@ -42,13 +43,13 @@
     <div class="saum"></div>
   </header>
 
-  <aside class="urlaub" data-urlaub hidden aria-label="Betriebsurlaub"><div class="innen"><p></p></div></aside>
+  <aside class="urlaub" data-urlaub hidden aria-label="Hinweis"><div class="innen"><p></p></div></aside>
 
   <main id="inhalt">
 <section class="buehne">
       <div class="schuerze">
         <h1>Wochenblatt hochladen</h1>
-        <p>Interne Seite für die Metzgerei. Zum Hochladen ist ein Zugangsschlüssel nötig.</p>
+        <p>Interne Seite für die Metzgerei. Hier ändern Sie das Wochenblatt und den gelben Hinweis.</p>
       </div>
       <figure class="karo"></figure>
     </section>
@@ -57,28 +58,49 @@
       <noscript><p>Zum Hochladen muss JavaScript eingeschaltet sein.</p></noscript>
       <form class="formular" id="formular" autocomplete="on">
         <div class="schritt">
-          <h2>PDF auswählen</h2>
-          <label for="pdf">Ausgefülltes Wochenblatt</label>
-          <input id="pdf" type="file" accept="application/pdf,.pdf">
-          <p class="klein">Die PDF nach dem Ausfüllen speichern, nicht drucken.</p>
-          <div id="pruefung" hidden aria-live="polite">
-            <div class="pruefen" id="probleme-box" hidden><h3>Bitte prüfen</h3><ul class="rauten" id="probleme"></ul></div>
-            <div id="inhalt-pdf"></div>
-          </div>
-        </div>
-        <div class="schritt">
-          <h2>Veröffentlichen</h2>
+          <h2>Zugang</h2>
           <label for="repo">Repository auf GitHub</label>
           <input id="repo" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name/repository" aria-describedby="repo-hilfe">
           <p class="klein" id="repo-hilfe">Steht auf GitHub oben links, zum Beispiel name/metzgerei-konrad-gue</p>
           <label for="schluessel">Zugangsschlüssel</label>
           <input id="schluessel" name="password" type="password" autocomplete="current-password" aria-describedby="schluessel-hilfe">
           <p class="klein" id="schluessel-hilfe">Beginnt mit github_pat_. Er geht nur an GitHub und wird auf dieser Seite nicht gespeichert.</p>
+        </div>
+
+        <div class="schritt">
+          <h2>Wochenblatt</h2>
+          <label for="pdf">Ausgefüllte PDF auswählen</label>
+          <input id="pdf" type="file" accept="application/pdf,.pdf">
+          <p class="klein">Die PDF nach dem Ausfüllen speichern, nicht drucken.</p>
+          <div id="pruefung" hidden aria-live="polite">
+            <div class="pruefen" id="probleme-box" hidden><h3>Bitte prüfen</h3><ul class="rauten" id="probleme"></ul></div>
+            <div id="inhalt-pdf"></div>
+          </div>
           <button class="knopf" id="senden" type="submit" disabled>Wochenblatt veröffentlichen</button>
+          <div class="meldung" id="meldung" role="status" hidden></div>
+        </div>
+
+        <div class="schritt">
+          <h2>Gelber Hinweis</h2>
+          <p>Steht auf allen Seiten oben unter dem Menü, zum Beispiel bei Betriebsurlaub.</p>
+          <label class="haken"><input id="hinweis-aktiv" type="checkbox"> Hinweis anzeigen</label>
+          <label for="hinweis-text">Text</label>
+          <textarea id="hinweis-text" rows="3" maxlength="300"></textarea>
+          <fieldset>
+            <legend>Geschlossen (kann leer bleiben)</legend>
+            <div class="tage">
+              <label for="hinweis-von">Erster Tag <input id="hinweis-von" type="date"></label>
+              <label for="hinweis-bis">Letzter Tag <input id="hinweis-bis" type="date"></label>
+            </div>
+            <p class="klein">An diesen Tagen meldet die Website „Gerade geschlossen“. Nach dem letzten Tag verschwindet der Hinweis von selbst.</p>
+          </fieldset>
+          <p class="vorschau-titel">Vorschau</p>
+          <div class="urlaub vorschau" id="hinweis-vorschau" hidden><p></p></div>
+          <p class="klein" id="hinweis-aus" hidden></p>
+          <button class="knopf" id="hinweis-senden" type="submit">Hinweis speichern</button>
+          <div class="meldung" id="hinweis-meldung" role="status" hidden></div>
         </div>
       </form>
-      <div class="meldung" id="meldung" role="status" hidden></div>
-      <p><button class="knopf zweit abstand" id="nochmal" type="button" hidden>Weiteres Blatt hochladen</button></p>
 
       <details class="anleitung">
         <summary>Zugangsschlüssel einrichten (einmalig)</summary>

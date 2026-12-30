@@ -53,16 +53,14 @@ Programmen die vier Daten eintippen, zum Beispiel `12.01.2027`.
 
 ## Gelben Hinweis und Betriebsurlaub ändern
 
-Auf `wochenblatt-hochladen.html` im Abschnitt „Gelber Hinweis“: Haken setzen oder entfernen, Text eingeben, speichern.
+Auf `wochenblatt-hochladen.html` (Seite „Einstellungen“) im Abschnitt „Gelber Hinweis“: Haken setzen oder entfernen, Text eingeben, speichern.
 Nach dem letzten geschlossenen Tag verschwindet er von selbst. Solange er angezeigt wird, ist der Balken mit dem
 Öffnungsstatus ausgeblendet. Gespeichert wird in `assets/js/hinweis.js`.
 
 ## Öffnungszeiten ändern
 
-Sie stehen in [`assets/js/einstellungen.js`](assets/js/einstellungen.js).
-
-Zusätzlich die Tabellen in `index.html` und `kontakt.html`
-anpassen. Diese Angaben sehen Besucher ohne JavaScript.
+Auf `wochenblatt-hochladen.html` (Seite „Einstellungen“) im Abschnitt „Öffnungszeiten“. Beim Speichern werden
+`assets/js/einstellungen.js` und die festen Tabellen in `index.html` und `kontakt.html` angepasst.
 
 Bayerische Feiertage sind berücksichtigt. An Heiligabend und Silvester bittet die Seite um einen kurzen Anruf, wenn der Tag sonst geöffnet wäre.
 
@@ -78,11 +76,11 @@ laden alle Besucher sofort die neue Fassung.
 | --- | --- |
 | `*.html` | die einzelnen Seiten |
 | `assets/css/stil.css` | Gestaltung, Farben ganz oben |
-| `assets/js/einstellungen.js` | Öffnungszeiten |
+| `assets/js/einstellungen.js` | Öffnungszeiten, über die interne Seite geändert |
 | `assets/js/hinweis.js` | gelber Hinweis, über die interne Seite geändert |
 | `assets/js/seite.js` | Menü, Öffnungsstatus, Preistabellen, Rundgang |
 | `assets/js/wochenblatt.js` | Angebote, automatisch erzeugt |
-| `wochenblatt-hochladen.html`, `assets/js/hochladen.js` | interne Seite für Wochenblatt und gelben Hinweis |
+| `wochenblatt-hochladen.html`, `assets/js/hochladen.js` | interne Seite „Einstellungen“ für Wochenblatt, gelben Hinweis und Öffnungszeiten |
 | `assets/js/pdf-lib.min.js` | liest die PDF vor dem Hochladen im Browser (MIT-Lizenz, Text daneben) |
 | `assets/wochenblatt/` | Ablage für die PDF |
 | `assets/images/`, `assets/fonts/` | Bilder und Schriften |

@@ -126,24 +126,23 @@
     var gueltig = (W.wochen || []).filter(function (w) { return w.bis >= h0; });
     var hinweise = (W.wochen ? gueltig.length : !W.hinweisBis || W.hinweisBis >= h0) ? W.hinweis || [] : [];
     if (gueltig.length || hinweise.length) alle("[data-wochenblatt]").forEach(function (el) {
-      var kurz = el.dataset.wochenblatt === "aktuell";
       el.textContent = "";
-      if (gueltig.length) {
-        var raster = el.appendChild(neu("div", "", kurz ? "" : "zwei"));
-        (kurz ? gueltig.slice(0, 1) : gueltig).forEach(function (w) { raster.appendChild(preistafel(w)); });
-      }
-      if (!kurz && gueltig.length && (W.immer || []).length) {
-        el.appendChild(neu("h3", "Warme Gerichte"));
-        var ul = el.appendChild(neu("ul", "", "rauten"));
-        W.immer.forEach(function (m) {
-          ul.appendChild(neu("li", m.wann + ": " + m.name + (m.vorbestellen ? " (bitte vorbestellen)" : "")));
-        });
-      }
+      if (gueltig.length) el.appendChild(preistafel(gueltig[0]));
       hinweise.forEach(function (t) { el.appendChild(neu("p", t)); });
     });
     else if (W.wochen || W.hinweisBis) alle("[data-wochenblatt]").forEach(function (el) {
       el.textContent = "";
       el.appendChild(neu("p", "Das neue Wochenblatt erscheint in Kürze."));
+    });
+    /* Bild auf der Angebotsseite: Inhalt für Vorleseprogramme */
+    if (gueltig.length) alle("[data-wochenbild]").forEach(function (el) {
+      el.alt = "Aktuelles Wochenblatt. " + gueltig.map(function (w) {
+        return "Vom " + datum(tag(w.von)) + " bis " + datum(tag(w.bis)) + ": " + w.angebote.map(function (a) {
+          return a.name + (a.zusatz ? " (" + a.zusatz + ")" : "") + ", " + a.menge + " " + a.preis;
+        }).join("; ") + ".";
+      }).concat((W.immer || []).map(function (m) {
+        return m.wann + ": " + m.name + (m.vorbestellen ? ", bitte vorbestellen." : ".");
+      }), hinweise).join(" ");
     });
     if (gueltig.length && gueltig[0].von > h0) alle("[data-wochentitel]").forEach(function (el) {
       el.textContent = "Demnächst bei uns";

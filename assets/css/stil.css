@@ -3,18 +3,18 @@
 @font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Oleo Script";src:url("../fonts/oleo-script-latin-400-normal.woff2") format("woff2");font-display:swap}
 
-/* Farben: Beige als Grund, Holzbraun aus dem Logo, Bordeaux der Schürze als Akzent */
+/* Farben: Leinen als Grund, dunkles Graubraun, Bordeaux der Schürze als Akzent */
 :root{
-  --grund:#f5ecdd; --hell:#fdf9f1; --sand:#e8d8bd;
+  --grund:#f4f0e8; --hell:#fdfcf9; --sand:#e3dccf;
   --schuerze:#741534; --schuerze-dunkel:#571027;
-  --braun:#4a2d1f; --senf:#f0c065;
-  --text:#33231a; --leise:#665141; --linie:#d6c2a2;
+  --braun:#3d342d; --senf:#ecc97c;
+  --text:#2b2520; --leise:#5f564b; --linie:#cbc1af;
   --kopf:"Bitter",Georgia,serif; --lauf:"Source Sans 3",system-ui,sans-serif;
   --rand:clamp(1.25rem,4vw,3.5rem);
   /* Vichy-Karo der Verkaufskittel, in Sandtönen */
   --karo:
-    linear-gradient(90deg,rgba(186,150,102,.42) 50%,transparent 50%) 0 0/var(--k,14px) var(--k,14px),
-    linear-gradient(rgba(186,150,102,.42) 50%,transparent 50%) 0 0/var(--k,14px) var(--k,14px),
+    linear-gradient(90deg,rgba(146,130,106,.42) 50%,transparent 50%) 0 0/var(--k,14px) var(--k,14px),
+    linear-gradient(rgba(146,130,106,.42) 50%,transparent 50%) 0 0/var(--k,14px) var(--k,14px),
     var(--hell);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -151,7 +151,7 @@ table.zeiten{border-collapse:collapse;width:100%;max-width:30rem;margin-top:1.2r
 .fuss .innen{display:grid;grid-template-columns:auto auto minmax(0,22rem);justify-content:space-between;gap:1.5rem 3rem;padding-block:2.8rem}
 .fuss ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
 .fuss li a,.fuss address a{display:inline-block;padding-block:.2rem}
-.fuss small{display:block;margin-top:1rem;font-size:1rem;color:#e8d8bd}
+.fuss small{display:block;margin-top:1rem;font-size:1rem;color:#e3dccf}
 
 @media (max-width:60rem){
   .js .menue-knopf{display:block;font:650 1.1rem/1 var(--lauf);color:var(--text);background:none;border:2px solid var(--braun);border-radius:3px;padding:.8rem 1rem;cursor:pointer}

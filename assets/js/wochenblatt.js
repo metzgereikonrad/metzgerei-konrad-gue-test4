@@ -6,7 +6,7 @@ window.WOCHENBLATT = {
       "bis": "2027-01-16",
       "angebote": [
         {
-          "name": "Herbstgulasch vom Pferd",
+          "name": "Herbstgulasch vom Rind",
           "menge": "100 g",
           "preis": "1,79 €",
           "zusatz": ""
@@ -127,7 +127,5 @@ window.WOCHENBLATT = {
       "vorbestellen": true
     }
   ],
-  "hinweis": [
-    "Wir wünschen ein frohes Neues Jahr!"
-  ]
+  "hinweis": []
 };

@@ -210,3 +210,23 @@ a[href^="tel:"]{white-space:nowrap}
 .nach-oben:hover{background:var(--schuerze-dunkel)}
 @media (max-width:52rem){.fuss .innen{padding-bottom:5.5rem}}
 @media (prefers-reduced-motion:reduce){.nach-oben{transition:none}}
+
+/* Seite zum Hochladen des Wochenblatts */
+.formular{max-width:46rem}
+.formular .schritt+.schritt{margin-top:2.6rem}
+.formular label{display:block;font-weight:650;margin-top:1.2rem}
+.formular input{display:block;width:100%;margin-top:.35rem;padding:.75rem .9rem;font:400 1.1rem/1.4 var(--lauf);color:var(--text);background:var(--hell);border:2px solid var(--leise);border-radius:3px}
+.formular .klein{margin-top:.35rem}
+.formular .knopf{margin-top:1.8rem}
+.knopf:disabled{opacity:.5;cursor:not-allowed}
+.formular .zwei{gap:2rem;margin-top:1.4rem}
+#inhalt-pdf .wichtig{margin-top:1.4rem}
+.pruefen{margin-top:1.4rem;border:2px solid var(--senf);background:var(--hell);padding:1rem 1.2rem}
+.meldung{max-width:46rem;margin-top:1.8rem;padding:1rem 1.2rem;border:2px solid var(--braun);background:var(--hell);font-weight:650}
+.meldung.fehler{border-color:var(--schuerze);color:var(--schuerze)}
+.meldung.gut{border-color:#2f6b3a;color:#24552d}
+.anleitung{max-width:46rem;margin-top:3rem;border-top:1px solid var(--linie);padding-top:1.4rem}
+.anleitung summary{font-weight:650;cursor:pointer;padding:.4rem 0}
+.anleitung ol{margin:1rem 0 0;padding-left:1.4rem}
+.anleitung li{margin-top:.6rem}
+.anleitung p{margin-top:1rem}

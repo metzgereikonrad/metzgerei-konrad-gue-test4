@@ -187,7 +187,7 @@ a[href^="tel:"]{white-space:nowrap}
 .preise small{display:block;font-weight:400;font-size:1rem;color:var(--leise)}
 .preise td{text-align:right;white-space:nowrap;padding-left:1rem}
 .preise td:last-child{font-weight:750}
-.wochen{margin-top:1.4rem}
-.wochen>*+*{margin-top:1.4rem}
-.wochen h3{margin-top:2.2rem}
-.wochen h3+ul{margin-top:.6rem}
+
+/* Hinweiszeile aus dem Wochenblatt */
+.wichtig{border:2px solid var(--schuerze);border-radius:3px;padding:.8rem 1.1rem;color:var(--schuerze);font-weight:750;line-height:1.4}
+.preise+.wichtig{margin-top:1.5rem}

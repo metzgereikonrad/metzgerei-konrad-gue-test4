@@ -255,3 +255,9 @@ a[href^="tel:"]{white-space:nowrap}
 .tage label{font-weight:400;margin-top:.5rem}
 .vorschau-titel{font-weight:650;margin-top:1.6rem}
 .vorschau{margin-top:.5rem;padding:.8rem 1.1rem;overflow-wrap:anywhere}
+.zeiten-reihe{display:grid;grid-template-columns:11rem minmax(0,1fr);align-items:center;gap:0 1rem;min-height:4.2rem;border-bottom:1px solid var(--linie)}
+.formular .zeiten-reihe .haken{margin:0;font-size:1.1rem}
+.zeiten-uhr{display:flex;align-items:center;gap:.7rem}
+.formular .zeiten-uhr input{width:8.5rem;margin:.6rem 0;padding:.55rem .7rem}
+.zeiten-zu{color:var(--leise)}
+@media (max-width:34rem){.zeiten-reihe{grid-template-columns:minmax(0,1fr);padding-block:.7rem}.zeiten-uhr,.zeiten-zu{padding-left:2.2rem}.formular .zeiten-uhr input{width:100%;min-width:0;padding-inline:.5rem;margin:.4rem 0}.zeiten-uhr{gap:.4rem}}

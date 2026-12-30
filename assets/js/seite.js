@@ -53,16 +53,24 @@
     return null;
   }
 
+  function minuten(z) { return z.slice(0, 2) * 60 + +z.slice(3); }
+
+  /* Öffnungsstatus: art ist "offen", "bald" (letzte Stunde) oder "zu".
+     "kurz" ist der Text für das Handy, damit er in eine Zeile passt. */
   function status() {
     var n = jetzt(), h = zeiten(n.tag);
-    if (sondertag(n.tag) && n.zeit < h[1]) return "Heute können unsere Zeiten abweichen. Rufen Sie bitte kurz an.";
-    if (h && n.zeit >= h[0] && n.zeit < h[1]) return "Heute bis " + uhr(h[1]) + " geöffnet";
-    if (h && n.zeit < h[0]) return "Heute ab " + uhr(h[0]) + " geöffnet";
+    if (sondertag(n.tag) && n.zeit < h[1]) return { art: "bald", text: "Heute können unsere Zeiten abweichen. Rufen Sie bitte kurz an.", kurz: "Heute evtl. andere Zeiten, bitte anrufen" };
+    if (h && n.zeit >= h[0] && n.zeit < h[1]) return minuten(h[1]) - minuten(n.zeit) <= 60
+      ? { art: "bald", text: "Schließt demnächst. Heute noch bis " + uhr(h[1]) + " geöffnet", kurz: "Schließt demnächst, offen bis " + uhr(h[1]) }
+      : { art: "offen", text: "Geöffnet. Heute bis " + uhr(h[1]), kurz: "Geöffnet bis " + uhr(h[1]) };
+    if (h && n.zeit < h[0]) return { art: "zu", text: "Gerade geschlossen. Heute ab " + uhr(h[0]) + " geöffnet", kurz: "Geschlossen, öffnet heute ab " + uhr(h[0]) };
     var w = naechste(n.tag);
-    if (!w) return "";
-    if (sondertag(w.tag)) return "Gerade geschlossen. Am " + name(w.tag) + ", " + datum(w.tag) + ", können die Zeiten abweichen.";
-    var wann = w.in === 1 ? "morgen" : "am " + name(w.tag) + (w.in > 3 || imUrlaub(n.tag) ? ", " + datum(w.tag) + "," : "");
-    return "Gerade geschlossen. Wieder geöffnet " + wann + " ab " + uhr(zeiten(w.tag)[0]);
+    if (!w) return null;
+    if (sondertag(w.tag)) return { art: "zu", text: "Gerade geschlossen. Am " + name(w.tag) + ", " + datum(w.tag) + ", können die Zeiten abweichen.",
+      kurz: "Geschlossen, " + (w.in === 1 ? "morgen" : "am " + w.tag.getUTCDate() + "." + (w.tag.getUTCMonth() + 1) + ".") + " evtl. andere Zeiten" };
+    var wann = w.in === 1 ? "morgen" : "am " + name(w.tag) + (w.in > 3 ? ", " + datum(w.tag) + "," : "");
+    return { art: "zu", text: "Gerade geschlossen. Wieder geöffnet " + wann + " ab " + uhr(zeiten(w.tag)[0]),
+      kurz: "Geschlossen, öffnet " + (w.in === 1 ? "morgen" : w.in > 3 ? "am " + w.tag.getUTCDate() + "." + (w.tag.getUTCMonth() + 1) + "." : name(w.tag)) + " ab " + uhr(zeiten(w.tag)[0]) };
   }
 
   function bereit() {
@@ -101,7 +109,6 @@
     /* Öffnungszeiten */
     if (D.oeffnungszeiten) {
       var heute = TAGE[jetzt().tag.getUTCDay()];
-      alle("[data-status]").forEach(function (el) { el.textContent = status() || el.textContent; });
       alle("[data-tag]").forEach(function (tr) {
         var z = D.oeffnungszeiten[tr.dataset.tag];
         tr.querySelector("td").textContent = z ? z[0] + " – " + z[1] + " Uhr" : (tr.dataset.tag === "montag" ? "Ruhetag" : "geschlossen");
@@ -109,11 +116,31 @@
       });
     }
 
-    /* Gelber Hinweisbalken, verschwindet nach dem letzten geschlossenen Tag */
-    if (B.aktiv && B.text && (!B.bis || iso(jetzt().tag) <= B.bis)) alle("[data-urlaub]").forEach(function (el) {
-      el.querySelector("p").textContent = B.text;
-      el.hidden = false;
-    });
+    /* Balken unter dem Menü: der gelbe Hinweis, sonst der Öffnungsstatus.
+       Der Hinweis verschwindet nach dem letzten geschlossenen Tag. */
+    function balken() {
+      var hinweis = !!(B.aktiv && B.text && (!B.bis || iso(jetzt().tag) <= B.bis));
+      var st = !hinweis && D.oeffnungszeiten ? status() : null;
+      alle("[data-urlaub]").forEach(function (el) {
+        if (hinweis) el.querySelector("p").textContent = B.text;
+        el.hidden = !hinweis;
+      });
+      alle("[data-status]").forEach(function (el) {
+        if (st) {
+          var p = el.querySelector("p");
+          if (p.dataset.text !== st.text) {
+            p.dataset.text = st.text;
+            p.textContent = "";
+            p.appendChild(neu("span", st.text, "lang"));
+            p.appendChild(neu("span", st.kurz, "kurz"));
+          }
+          el.dataset.status = st.art;
+        }
+        el.hidden = !st;
+      });
+    }
+    balken();
+    setInterval(balken, 30000);
 
     /* Wochenblatt: zeigt nur Wochen, die noch gelten. Ohne passende Daten
        bleibt der neutrale Satz aus dem HTML stehen. */

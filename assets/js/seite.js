@@ -111,7 +111,7 @@
       var heute = TAGE[jetzt().tag.getUTCDay()];
       alle("[data-tag]").forEach(function (tr) {
         var z = D.oeffnungszeiten[tr.dataset.tag];
-        tr.querySelector("td").textContent = z ? z[0] + " – " + z[1] + " Uhr" : (tr.dataset.tag === "montag" ? "Ruhetag" : "geschlossen");
+        tr.querySelector("td").textContent = z ? z[0] + " – " + z[1] + " Uhr" : (tr.dataset.tag === "sonntag" ? "geschlossen" : "Ruhetag");
         if (tr.dataset.tag === heute) { tr.classList.add("heute"); tr.setAttribute("aria-current", "date"); }
       });
     }

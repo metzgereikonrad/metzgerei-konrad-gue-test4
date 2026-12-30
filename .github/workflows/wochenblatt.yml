@@ -1,10 +1,10 @@
-# Läuft, sobald im Hauptordner eine PDF hochgeladen wird (Name egal):
+# Läuft, sobald im Ordner assets/wochenblatt eine PDF hochgeladen wird (Name egal):
 # erzeugt daraus das Bild und den Text für Startseite und Angebote.
 name: Wochenblatt übernehmen
 
 on:
   push:
-    paths: ["*.pdf", "*.PDF"]
+    paths: ["assets/wochenblatt/*.pdf", "assets/wochenblatt/*.PDF"]
   workflow_dispatch:
 
 permissions:
@@ -25,15 +25,19 @@ jobs:
       - name: PDF-Werkzeuge installieren
         run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-deu python3-pil
 
-      - name: PDF einheitlich benennen
+      - name: PDF aus assets/wochenblatt holen
         run: |
           shopt -s nullglob
-          for f in *.pdf *.PDF; do
-            if [ "$f" != "wochenblatt.pdf" ]; then mv -f -- "$f" wochenblatt.pdf; fi
+          ordner=assets/wochenblatt
+          # Eine neue PDF ersetzt die vorherige
+          for f in "$ordner"/*.pdf "$ordner"/*.PDF; do
+            if [ "$f" != "$ordner/wochenblatt.pdf" ]; then mv -f -- "$f" "$ordner/wochenblatt.pdf"; fi
           done
+          if [ ! -f "$ordner/wochenblatt.pdf" ]; then echo "::error::Keine PDF in $ordner"; exit 1; fi
+          cp "$ordner/wochenblatt.pdf" wochenblatt.pdf
 
       - name: Bild und Text erzeugen
-        run: /usr/bin/python3 wochenblatt.py
+        run: /usr/bin/python3 wochenblatt.py && rm wochenblatt.pdf
 
       - name: Speichern und Website neu veröffentlichen
         env:

@@ -128,7 +128,7 @@
     if (gueltig.length || hinweise.length) alle("[data-wochenblatt]").forEach(function (el) {
       el.textContent = "";
       if (gueltig.length) el.appendChild(preistafel(gueltig[0]));
-      hinweise.forEach(function (t) { el.appendChild(neu("p", t)); });
+      hinweise.forEach(function (t) { el.appendChild(neu("p", t, gueltig.length ? "wichtig" : "")); });
     });
     else if (W.wochen || W.hinweisBis) alle("[data-wochenblatt]").forEach(function (el) {
       el.textContent = "";

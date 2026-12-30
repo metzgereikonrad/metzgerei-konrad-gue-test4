@@ -6,7 +6,7 @@ Die Seite besteht aus einfachen HTML-Dateien und läuft über GitHub Pages. Es m
 
 ## Neues Wochenblatt einstellen
 
-1. Das Blatt in Word als PDF speichern. Der Dateiname ist egal.
+1. Die ausfüllbare PDF des letzten Blattes öffnen, die Wochen auswählen, Angebote und Preise eintragen und **speichern**. Nicht über „Drucken“ als neue PDF sichern, dabei gehen die Felder verloren. Der Dateiname ist egal.
 2. Auf GitHub den Ordner [`assets/wochenblatt`](assets/wochenblatt) öffnen.
 3. **Add file > Upload files** wählen, **eine** PDF hineinziehen und auf **Commit changes** klicken.
 4. Unter **Actions** warten, bis bei „Wochenblatt übernehmen“ ein grüner Haken steht.
@@ -31,12 +31,12 @@ Das Bild des Blattes bleibt sichtbar, bis eine neue PDF hochgeladen wird.
 | --- | --- |
 | Der Ablauf startet nicht | Prüfen, ob die PDF in `assets/wochenblatt` liegt. Sonst unter **Actions > Wochenblatt übernehmen** auf **Run workflow** klicken. |
 | Rotes Kreuz unter **Actions** | Den Eintrag anklicken. Die Fehlermeldung steht beim rot markierten Schritt. |
-| Ein Angebot fehlt im Text | Das Feld war nicht eindeutig lesbar und ist im Ablauf als Warnung vermerkt. In `assets/js/wochenblatt.js` ergänzen. |
-| Ein Text oder Preis ist falsch | In `assets/js/wochenblatt.js` korrigieren. Das gilt bis zur nächsten PDF. |
-| Nur das Bild erscheint, keine Preise | Das Blatt hat nicht die gewohnte Word-Tabelle, zum Beispiel ein Feiertagsgruß. |
+| Ein Angebot fehlt im Text | Name, Menge oder Preis fehlt oder ist unklar. Welches Feld es ist, steht im Ablauf als Warnung. In der PDF ergänzen und neu hochladen. |
+| Ein Text oder Preis ist falsch | In der PDF korrigieren und neu hochladen. |
+| Nur das Bild erscheint, keine Preise | Die PDF hat keine Felder. Sie wurde gedruckt statt gespeichert oder ist ein anderes Blatt, zum Beispiel ein Feiertagsgruß. |
 
-Gelesen wird nur die erste Seite. Übernommen wird nur, was sowohl im Text der PDF als auch im sichtbaren Bild steht.
-Ändert sich der Aufbau der Word-Tabelle, müssen die Maße oben in `wochenblatt.py` angepasst werden.
+Die Auswahlliste der Wochen reicht bis Ende 2028. Ein anderer Zeitraum lässt sich von Hand eintippen, zum Beispiel
+„7. bis 9. Januar 2027“.
 
 > Dieses Repository ist öffentlich. Das gilt auch für die PDF samt Dokumenteigenschaften wie dem Verfasser.
 
@@ -72,7 +72,7 @@ Bayerische Feiertage sind berücksichtigt. An Heiligabend und Silvester bittet d
 | `assets/js/wochenblatt.js` | Angebote, automatisch erzeugt |
 | `assets/wochenblatt/` | Ablage für die PDF |
 | `assets/images/`, `assets/fonts/` | Bilder und Schriften |
-| `wochenblatt.py` | liest die PDF aus |
+| `wochenblatt.py` | liest die Felder der PDF aus |
 | `.github/workflows/wochenblatt.yml` | startet das Auslesen nach dem Hochladen |
 | `CNAME` | Adresse der Website, nicht löschen |
 

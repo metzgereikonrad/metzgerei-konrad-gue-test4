@@ -215,7 +215,7 @@ a[href^="tel:"]{white-space:nowrap}
 .formular{max-width:46rem}
 .formular .schritt+.schritt{margin-top:2.6rem}
 .formular label{display:block;font-weight:650;margin-top:1.2rem}
-.formular input{display:block;width:100%;margin-top:.35rem;padding:.75rem .9rem;font:400 1.1rem/1.4 var(--lauf);color:var(--text);background:var(--hell);border:2px solid var(--leise);border-radius:3px}
+.formular input:not([type=checkbox]),.formular textarea{display:block;width:100%;margin-top:.35rem;padding:.75rem .9rem;font:400 1.1rem/1.4 var(--lauf);color:var(--text);background:var(--hell);border:2px solid var(--leise);border-radius:3px}
 .formular .klein{margin-top:.35rem}
 .formular .knopf{margin-top:1.8rem}
 .knopf:disabled{opacity:.5;cursor:not-allowed}
@@ -230,3 +230,13 @@ a[href^="tel:"]{white-space:nowrap}
 .anleitung ol{margin:1rem 0 0;padding-left:1.4rem}
 .anleitung li{margin-top:.6rem}
 .anleitung p{margin-top:1rem}
+.formular textarea{resize:vertical}
+.formular .schritt+.schritt{border-top:1px solid var(--linie);padding-top:2.4rem}
+.formular .haken{display:flex;align-items:center;gap:.7rem;font-size:1.2rem}
+.haken input{width:1.5rem;height:1.5rem;margin:0;accent-color:var(--schuerze)}
+.formular fieldset{border:0;margin:1.6rem 0 0;padding:0}
+.formular legend{font-weight:650;padding:0}
+.tage{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0 1.5rem}
+.tage label{font-weight:400;margin-top:.5rem}
+.vorschau-titel{font-weight:650;margin-top:1.6rem}
+.vorschau{margin-top:.5rem;padding:.8rem 1.1rem;overflow-wrap:anywhere}

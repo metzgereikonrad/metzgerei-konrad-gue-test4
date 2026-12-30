@@ -6,7 +6,7 @@ Die Seite besteht aus einfachen HTML-Dateien und läuft über GitHub Pages. Es m
 
 ## Neues Wochenblatt einstellen
 
-1. Die ausfüllbare PDF des letzten Blattes öffnen, die Wochen auswählen, Angebote und Preise eintragen und **speichern**. Nicht über „Drucken“ als neue PDF sichern, dabei gehen die Felder verloren. Der Dateiname ist egal.
+1. Die ausfüllbare PDF des letzten Blattes öffnen, Zeiträume, Angebote und Preise eintragen und **speichern**. Nicht über „Drucken“ als neue PDF sichern, dabei gehen die Felder verloren. Der Dateiname ist egal.
 2. Auf GitHub den Ordner [`assets/wochenblatt`](assets/wochenblatt) öffnen.
 3. **Add file > Upload files** wählen, **eine** PDF hineinziehen und auf **Commit changes** klicken.
 4. Unter **Actions** warten, bis bei „Wochenblatt übernehmen“ ein grüner Haken steht.
@@ -16,13 +16,14 @@ Die neue PDF ersetzt die alte und heißt danach `wochenblatt.pdf`. PDFs in ander
 
 ### Was die Website anzeigt
 
-| Zeitpunkt | Startseite | Angebotsseite |
-| --- | --- | --- |
-| Vor der ersten Woche | erste Woche unter „Demnächst bei uns“ | beide Wochen |
-| Während der ersten Woche | erste Woche | beide Wochen |
-| Ab dem Tag nach der ersten Woche | zweite Woche | zweite Woche |
-| Nach der zweiten Woche | „Das neue Wochenblatt erscheint in Kürze.“ | derselbe Satz |
+| Zeitpunkt | Liste auf der Startseite |
+| --- | --- |
+| Vor der ersten Woche | erste Woche unter „Demnächst bei uns“ |
+| Während der ersten Woche | erste Woche |
+| Ab dem Tag nach der ersten Woche | zweite Woche |
+| Nach der zweiten Woche | „Das neue Wochenblatt erscheint in Kürze.“ |
 
+Die Angebotsseite zeigt nur das Bild des Blattes, ohne Liste.
 Das Bild des Blattes bleibt sichtbar, bis eine neue PDF hochgeladen wird.
 
 ### Wenn etwas nicht stimmt
@@ -35,8 +36,11 @@ Das Bild des Blattes bleibt sichtbar, bis eine neue PDF hochgeladen wird.
 | Ein Text oder Preis ist falsch | In der PDF korrigieren und neu hochladen. |
 | Nur das Bild erscheint, keine Preise | Die PDF hat keine Felder. Sie wurde gedruckt statt gespeichert oder ist ein anderes Blatt, zum Beispiel ein Feiertagsgruß. |
 
-Die Auswahlliste der Wochen reicht bis Ende 2028. Ein anderer Zeitraum lässt sich von Hand eintippen, zum Beispiel
-„7. bis 9. Januar 2027“.
+Ausfüllbare Felder sind hellblau hinterlegt. Das ist nur am Bildschirm zu sehen, nicht im Ausdruck und nicht auf der Website.
+
+Im Adobe Acrobat Reader klappt an den Datumsfeldern ein Kalender auf. Wird der erste Tag der ersten Woche gewählt,
+füllen sich die übrigen Daten von selbst (Dienstag bis Samstag) und lassen sich danach ändern. In anderen
+Programmen die vier Daten eintippen, zum Beispiel `12.01.2027`.
 
 > Dieses Repository ist öffentlich. Das gilt auch für die PDF samt Dokumenteigenschaften wie dem Verfasser.
 

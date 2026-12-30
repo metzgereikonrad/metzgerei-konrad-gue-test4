@@ -1,54 +1,103 @@
 # Metzgerei Konrad Güntersleben
 
-Statische Website für GitHub Pages. Kein Build nötig, alle Dateien können direkt bearbeitet werden.
+Website der Metzgerei Konrad, Inh. Oliver Junghardt: [metzgerei-konrad-gue.de](https://metzgerei-konrad-gue.de)
 
-## Regelmäßig ändern
+Die Seite besteht aus einfachen HTML-Dateien und läuft über GitHub Pages. Es muss nichts installiert oder gebaut werden.
 
-| Was | Wo |
-| --- | --- |
-| Öffnungszeiten, Betriebsurlaub | `assets/js/einstellungen.js` |
-| Wochenblatt | PDF in den Hauptordner hochladen |
-| Farben und Schriften | `assets/css/stil.css`, oberster Block |
-
-Der Urlaubshinweis erscheint und verschwindet nach Datum von selbst. Ändern sich die Öffnungszeiten,
-auch die Tabellen in `index.html` und `kontakt.html` anpassen. Sie gelten für Besucher ohne JavaScript.
-
-## Wochenblatt
+## Neues Wochenblatt einstellen
 
 1. Das Blatt in Word als PDF speichern. Der Dateiname ist egal.
-2. Bei GitHub im Hauptordner **Add file > Upload files** wählen, PDF hineinziehen, **Commit changes**.
-3. Der Ablauf „Wochenblatt übernehmen“ (Reiter **Actions**) erzeugt daraus
-   `assets/images/wochenblatt.jpg` und `assets/js/wochenblatt.js`.
-4. Website öffnen und vor allem die Preise prüfen.
+2. Auf GitHub den Ordner [`assets/wochenblatt`](assets/wochenblatt) öffnen.
+3. **Add file > Upload files** wählen, **eine** PDF hineinziehen und auf **Commit changes** klicken.
+4. Unter **Actions** warten, bis bei „Wochenblatt übernehmen“ ein grüner Haken steht.
+5. Die Website öffnen und die Preise mit dem Blatt vergleichen.
 
-Die Startseite zeigt die laufende Woche und wechselt am Tag nach deren Ende zur zweiten. Danach
-steht dort „Das neue Wochenblatt erscheint in Kürze.“, bis ein neues Blatt da ist.
+Die neue PDF ersetzt die alte und heißt danach `wochenblatt.pdf`. PDFs in anderen Ordnern werden nicht beachtet.
 
-Gelesen wird Seite 1 der gewohnten Word-Tabelle. Das Word-Blatt enthält unsichtbare Reste alter
-Ausgaben, darum zählt nur Text, der auch im Bild zu sehen ist. Unklare Felder werden ausgelassen und im
-Ablauf als Warnung gemeldet. Andere Blätter (zum Beispiel Feiertagsgrüße) erscheinen als Bild mit
-neutralem Satz. Ändert sich die Tabelle, die Maße oben in `.github/scripts/wochenblatt.py` anpassen. Korrekturen sind in
-`assets/js/wochenblatt.js` möglich und gelten bis zur nächsten PDF.
+### Was die Website anzeigt
 
-Die PDF ist öffentlich abrufbar, auch ihre Dokumenteigenschaften (zum Beispiel der Verfasser).
+| Zeitpunkt | Startseite | Angebotsseite |
+| --- | --- | --- |
+| Vor der ersten Woche | erste Woche unter „Demnächst bei uns“ | beide Wochen |
+| Während der ersten Woche | erste Woche | beide Wochen |
+| Ab dem Tag nach der ersten Woche | zweite Woche | zweite Woche |
+| Nach der zweiten Woche | „Das neue Wochenblatt erscheint in Kürze.“ | derselbe Satz |
+
+Das Bild des Blattes bleibt sichtbar, bis eine neue PDF hochgeladen wird.
+
+### Wenn etwas nicht stimmt
+
+| Problem | Lösung |
+| --- | --- |
+| Der Ablauf startet nicht | Prüfen, ob die PDF in `assets/wochenblatt` liegt. Sonst unter **Actions > Wochenblatt übernehmen** auf **Run workflow** klicken. |
+| Rotes Kreuz unter **Actions** | Den Eintrag anklicken. Die Fehlermeldung steht beim rot markierten Schritt. |
+| Ein Angebot fehlt im Text | Das Feld war nicht eindeutig lesbar und ist im Ablauf als Warnung vermerkt. In `assets/js/wochenblatt.js` ergänzen. |
+| Ein Text oder Preis ist falsch | In `assets/js/wochenblatt.js` korrigieren. Das gilt bis zur nächsten PDF. |
+| Nur das Bild erscheint, keine Preise | Das Blatt hat nicht die gewohnte Word-Tabelle, zum Beispiel ein Feiertagsgruß. |
+
+Gelesen wird nur die erste Seite. Übernommen wird nur, was sowohl im Text der PDF als auch im sichtbaren Bild steht.
+Ändert sich der Aufbau der Word-Tabelle, müssen die Maße oben in `wochenblatt.py` angepasst werden.
+
+> Dieses Repository ist öffentlich. Das gilt auch für die PDF samt Dokumenteigenschaften wie dem Verfasser.
+
+## Öffnungszeiten und Betriebsurlaub ändern
+
+Beides steht in [`assets/js/einstellungen.js`](assets/js/einstellungen.js).
+
+**Betriebsurlaub:** Der gelbe Hinweis erscheint ab `anzeigenAb` und verschwindet nach `bis` von selbst.
+
+```js
+urlaub: {
+  anzeigenAb: "2026-12-28",
+  von: "2027-01-02",
+  bis: "2027-01-06"
+}
+```
+
+Ohne Urlaub steht dort `urlaub: null`.
+
+**Öffnungszeiten:** Zusätzlich die Tabellen in `index.html` und `kontakt.html` und die kurze Zeile mit den Zeiten oben
+in `index.html` anpassen. Diese Angaben sehen Besucher ohne JavaScript.
+
+Bayerische Feiertage sind berücksichtigt. An Heiligabend und Silvester bittet die Seite um einen kurzen Anruf, wenn der Tag sonst geöffnet wäre.
+
+## Aufbau
+
+| Pfad | Inhalt |
+| --- | --- |
+| `*.html` | die einzelnen Seiten |
+| `assets/css/stil.css` | Gestaltung, Farben ganz oben |
+| `assets/js/einstellungen.js` | Öffnungszeiten und Urlaub |
+| `assets/js/seite.js` | Menü, Öffnungsstatus, Preistabellen, Rundgang |
+| `assets/js/wochenblatt.js` | Angebote, automatisch erzeugt |
+| `assets/wochenblatt/` | Ablage für die PDF |
+| `assets/images/`, `assets/fonts/` | Bilder und Schriften |
+| `wochenblatt.py` | liest die PDF aus |
+| `.github/workflows/wochenblatt.yml` | startet das Auslesen nach dem Hochladen |
+| `CNAME` | Adresse der Website, nicht löschen |
+
+Der Ordner `.github` ist auf dem Mac ausgeblendet. Im Finder blendet ihn Cmd + Shift + Punkt ein.
 
 ## Datenschutz
 
-- Keine Cookies, kein localStorage, keine Statistik. Deshalb kein Cookie-Banner.
-- Schriften liegen in `assets/fonts` (SIL Open Font License, Lizenztexte daneben).
-- Eine Content-Security-Policy in jeder Seite blockiert fremde Server. Wer später etwas Externes
-  einbindet, muss sie erweitern und die Datenschutzerklärung ergänzen.
-- Der 360°-Rundgang (Google Street View) lädt erst nach Einwilligung per Klick.
+- Die Website setzt selbst keine Cookies, speichert nichts im Browser und nutzt keine Statistik. Deshalb gibt es kein Cookie-Banner.
+- Die Schriften liegen in `assets/fonts`, Google Fonts wird nicht verwendet.
+- Der 360°-Rundgang von Google Street View lädt erst nach Einwilligung per Klick.
+- Eine Content-Security-Policy in jeder HTML-Datei blockiert fremde Server. Wer etwas Externes einbindet, muss sie
+  erweitern und die Datenschutzerklärung ergänzen.
 
-## Bilder
+## Lizenzen
 
-Logo: https://pixabay.com/de/vectors/schwein-schweinefleisch-575824/
+- Schriften Bitter, Source Sans 3 und Oleo Script: SIL Open Font License, Lizenztexte in `assets/fonts`
+- Logo: [Pixabay](https://pixabay.com/de/vectors/schwein-schweinefleisch-575824/)
 
 ## Versionen
 
-- v12.0: Neues Design in Beige, Wochenblatt automatisch aus PDF, gemeinsame CSS- und JS-Dateien, Rechtstexte überarbeitet
-- v11.0: Heiße Theke statt Olivenöl, Werbung für KW 2/3
-- v10.0: wie v7.0 mit Werbung für KW 50/51
-- v9.0: Verlinkung auf Instagram
-- v8.0: Gewinner der Trikot-Verlosung auf der Startseite
-- v7.0: Angebotsflyer Olivenöl und Willkommenstext
+| Version | Änderung |
+| --- | --- |
+| v12.0 | Neues Design in Beige, Wochenblatt automatisch aus der PDF, Rechtstexte überarbeitet |
+| v11.0 | Heiße Theke statt Olivenöl, Werbung für KW 2/3 |
+| v10.0 | Wie v7.0, mit Werbung für KW 50/51 |
+| v9.0 | Verlinkung auf Instagram |
+| v8.0 | Gewinner der Trikot-Verlosung auf der Startseite |
+| v7.0 | Angebotsflyer Olivenöl und Willkommenstext |
